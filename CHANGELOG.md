@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 1.0.0 (unreleased)
 
 - First release. Fabled480 is made from Sublime7 1.9.0, with the same controls, Weave, Master Equaliser and surround, and plays the 94 Vapor480 presets, modelled on the Lexicon 480L.
 - Decay Time starts at each preset's own time and goes down to 0.02 s. Very Low Freq is 0 dB for the preset unchanged, up to +10 dB.
