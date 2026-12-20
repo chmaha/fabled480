@@ -1,6 +1,6 @@
 # Fabled480 notes
 
-JUCE VST3 / CLAP convolution reverb made from Sublime7 1.9.0: the same DSP, post-chain and window, playing Vapor480 only. Private until chmaha says otherwise.
+JUCE VST3 / CLAP convolution reverb made from Sublime7 1.9.0: the same DSP, post-chain and window, playing Vapor480 only.
 
 ## Layout
 
@@ -31,3 +31,13 @@ Presets are generated at the host rate up to 48 kHz; above that at 48 kHz, then 
 ## Checks
 
 Build `Fabled480Dev`, then run `fabled480-dev` with: `plugin`, `gui`, `surround`, `sursweep --quick`, `weave`, `eq`, `live`, `blocks`, `vst3 --path`, `start --data file` (needs `FABLED480_VAPOR=off`), and `vapor` with `names`, `levels`, `patterns`, `tail`, `play`, `offline`, `damaged`, `pack`, `build`, `renew` or `gui`. Set `HOME` to a scratch folder so your own settings stay as they are.
+
+## Installers
+
+The same as Sublime7 (see its NOTES.md, Installers): `.github/workflows/release.yml` builds Linux (ubuntu-22.04), Windows (windows-2022, NSIS) and macOS (macos-15, universal, `.pkg`) on a pushed tag `v*` and uploads them to a draft release; a manual run keeps them as workflow artifacts. The Linux job runs `Fabled480Dev start` without the data file. `installer/package.sh linux|windows|macos <Release artefacts> <out>` makes one installer, `installer/release.sh` the local fallback from cross builds. All carry `Vapor480.irdata` (9.2 MB), LICENSE.txt, THIRD_PARTY_NOTICES.md, licences/ and the manual.
+
+## Website and manual
+
+- GitHub Pages from main /docs, https://chmaha.github.io/fabled480/. The colour picker (`COLOURS` in `docs/js/site.js`, the dark theme of `AmbienceGui::applyTheme` for each accent) switches the screenshots in docs/img/<colour>/.
+- `python3 tools/site_shots.py` renders them with the dev tool, four at a time (set `FABLED480_PACK` to a pack to make it faster). docs/img/num.png and the "480" path in docs/index.html are League Spartan Bold outlines.
+- Manual: docs/manual/manual.src.html + manual.css -> `sh tools/manual.sh` (WeasyPrint) -> docs/Fabled480-Manual.pdf.
