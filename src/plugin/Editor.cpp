@@ -63,7 +63,6 @@ float meterPos (double peak)
     return 1.0f;
 }
 
-String dbText (double db) { return String (std::abs (db), 1) + " dB"; }
 }
 
 FabledEditor::FabledEditor (FabledProcessor& p) : AudioProcessorEditor (p), proc (p)
@@ -280,10 +279,12 @@ std::string FabledEditor::valueText (int k, double v) const
     if (k == kEarlyLate)
     {
         const double b = 2.0 * v - 1.0;
-        if (std::abs (b) < 0.002) return "Preset";
-        if (b <= -0.999) return "Early Only";
-        if (b >= 0.999) return "Late Only";
-        return ((b < 0 ? "Late -" : "Early -") + dbText (std::abs (b) * kBalanceRangeDb)).toStdString();
+        const auto twenty = [] (double x) {
+            if (x <= 0.0) return 20;
+            if (x >= kBalanceOffAt) return 0;
+            return jlimit (1, 20, roundToInt (20.0 - x * kBalanceRangeDb));
+        };
+        return (String (twenty (b)) + "/" + String (twenty (-b))).toStdString();
     }
     auto* p = at (k);
     if (p == nullptr) return {};

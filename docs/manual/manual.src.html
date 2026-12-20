@@ -141,7 +141,7 @@
 <table class="keep r">
   <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
   <tr><td>Pre-delay</td><td>0 to 500 ms</td><td>Delay before the reverb, reflections included. The metronome beside the value locks it to the host tempo: the knob then picks a note value from 1/64 to 1/2, with dotted and triplet values.</td></tr>
-  <tr><td>Early / Late</td><td>Late off &hellip; Preset &hellip; Early off</td><td>Left of centre lowers the tail (to Off at the far left), right of centre lowers the early reflections. Each side covers 20 dB, with Off at the very end. At the centre, shown as Preset, the preset plays unchanged. Double-click to return there.</td></tr>
+  <tr><td>Early / Late</td><td>20/0 &hellip; 20/20 &hellip; 0/20</td><td>Shown as early / late level, 20 = full, 0 = off. Left of centre lowers the tail, right of centre lowers the early reflections, each in 1 dB steps over 20 dB, with 0 (off) at the very end. At the centre, 20/20, the preset plays unchanged. Double-click to return there.</td></tr>
 </table>
 
 <h2 id="late">3.3 Late Tail</h2>
@@ -188,7 +188,7 @@
 <h2>Automating presets</h2>
 <p>A host can change the preset through two parameters: <b>Program Bank</b> (the section) and <b>Program Number</b> (the preset's number in it). Automation changes the preset only; the other controls stay where they are or follow their own automation. Both parameters follow along when you choose a preset in the window.</p>
 <h2 id="m7">4.1 Starting values</h2>
-<p>Choosing a preset sets Decay Time to the preset's own reverb time and every other control to the value where the preset plays unchanged: Early / Late at Preset, Very Low Freq at 0 dB, Pattern at Preset, the decay multipliers at 1&times;, the roll-offs and the delay off, pre-delay at 0. Every control acts from there, and a <b>double-click</b> returns to it. Groups you keep on program change stay as they are.</p>
+<p>Choosing a preset sets Decay Time to the preset's own reverb time and every other control to the value where the preset plays unchanged: Early / Late at 20/20, Very Low Freq at 0 dB, Pattern at Preset, the decay multipliers at 1&times;, the roll-offs and the delay off, pre-delay at 0. Every control acts from there, and a <b>double-click</b> returns to it. Groups you keep on program change stay as they are.</p>
 <ul>
   <li><b>Level:</b> each preset has its own level, as on the original, so some are louder than others.</li>
   <li><b>Pattern</b> 0 to 31 plays the early reflections of another preset, sorted from the shortest early part to the longest, at the level of this preset's own.</li>
