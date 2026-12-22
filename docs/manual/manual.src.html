@@ -107,6 +107,13 @@
 <p>All 94 presets come from one file, <code>Vapor480.irdata</code> (9 MB), which the installer puts in the folder in the table above. If it is missing or damaged, Fabled480 passes the dry signal only and shows a small panel saying so. Drop the file on the window, or choose it in the panel, and every open instance starts to play. Fabled480 also finds it in your Downloads folder. You can download it from the <a href="https://github.com/chmaha/vapor/releases/tag/vapor480-1.0">Vapor480 release</a>.</p>
 <h2 id="pack">2.2 The Vapor480 IR pack</h2>
 <p>Fabled480 generates each preset when you choose it and stores nothing on disk, so you do not need the IR pack. With it, presets load almost at once, at every sample rate.</p>
+<p>The IR pack is worth having if:</p>
+<ul>
+  <li>you browse a lot of presets and want each one to play sooner</li>
+  <li>your computer is slow, or busy when you change presets</li>
+  <li>your projects use many instances, so they open sooner</li>
+</ul>
+<p>If you mostly pick one preset and stay with it, you can leave it out. The sound is the same either way.</p>
 <p>Choose <b>Vapor480 IR Pack</b> in the options menu and click <b>Build IR Pack</b>. Fabled480 writes all 94 presets with eight takes each to <code>Vapor480.irpack</code>: about 690 MB and ten minutes or more. The folder is <code>~/.local/share/Fabled480</code> on Linux, <code>~/Library/Application Support/Fabled480</code> on macOS and <code>%LOCALAPPDATA%\Fabled480</code> on Windows. You can keep playing meanwhile, and close the window: it goes on while an instance of Fabled480 is open. <b>Stop</b> keeps the finished presets, and <b>Carry On</b> continues from there. Delete the file to go back to generating every preset.</p>
 <p>A pack made with the <code>vapor</code> program (<code>vapor --set Vapor480 --format pack --all</code>), at 48 or 96 kHz, works too: drop it on the window. A newer <code>Vapor480.irdata</code> dropped on the window is used the next time the host starts; an IR pack made from other data is then left alone and presets are generated, until you build the IR pack again. Until the new one is finished you need space for both.</p>
 

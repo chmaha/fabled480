@@ -41,6 +41,14 @@ The macOS and Windows installers are not signed by Apple or Microsoft, so the sy
 
 Fabled480 generates each preset when you choose it: the first take plays as soon as it is ready, the other seven follow in the background. **Vapor480 IR Pack** in the gear menu writes all 94 presets to one file (about 690 MB, ten minutes or more), so they load almost at once. You can stop and carry on later. A pack made with the [`vapor` program](https://github.com/chmaha/vapor/releases) (`vapor --set Vapor480 --format pack --all`) works too: drop it on the window.
 
+The IR pack is worth having if:
+
+- you browse a lot of presets and want each one to play sooner
+- your computer is slow, or busy when you change presets
+- your projects use many instances, so they open sooner
+
+If you mostly pick one preset and stay with it, you can leave it out. The sound is the same either way.
+
 ## Building from source
 
     git clone --recursive https://github.com/chmaha/fabled480
