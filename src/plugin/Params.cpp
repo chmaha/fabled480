@@ -102,12 +102,12 @@ namespace
     std::unique_ptr<AudioParameterFloat> floatParam (const char* id, const String& name, NormalisableRange<float> range,
                                                      float def, const String& label,
                                                      std::function<String (float, int)> toText,
-                                                     std::function<float (const String&)> fromText)
+                                                     std::function<float (const String&)> fromText, int versionHint = 1)
     {
         auto parse = [range, def, read = std::move (fromText)] (const String& text) {
             return parseTyped (text).ok || isOffText (text) ? clampToRange (range, read (text)) : def;
         };
-        return std::make_unique<AudioParameterFloat> (ParameterID { id, 1 }, name, range, def,
+        return std::make_unique<AudioParameterFloat> (ParameterID { id, versionHint }, name, range, def,
             AudioParameterFloatAttributes().withLabel (label).withStringFromValueFunction (std::move (toText))
                                            .withValueFromStringFunction (std::move (parse)));
     }
@@ -233,6 +233,11 @@ AudioProcessorValueTreeState::ParameterLayout createParameterLayout()
         layout.add (floatParam (SurID::width[r], row + " Wet Width", NormalisableRange<float> (0.0f, 200.0f), 100.0f, "%", pct, numIn));
     }
 
+    // ---- motion
+    layout.add (floatParam (SkyID::motionSpin, "Spin", logRange (0.05f, 8.0f), 0.5f, "Hz", [] (float v, int) { return String (v, 2) + " Hz"; }, numIn, 2));
+    layout.add (floatParam (SkyID::motionWander, "Wander", skewedRange (0.0f, 5.0f, 1.5f), 1.0f, "ms", [] (float v, int) { return String (v, 2) + " ms"; }, msIn, 2));
+    layout.add (floatParam (SkyID::motionDepth, "Depth", NormalisableRange<float> (0.0f, 100.0f), 25.0f, "%",
+                            [] (float v, int) { return v <= 0.0f ? String ("Off") : String (v, v < 10.0f ? 1 : 0) + " %"; }, offIn (0.0f), 2));
 
     return layout;
 }
@@ -243,6 +248,7 @@ ParamGroup groupOf (const String& id)
     static const std::map<String, G> own {
         { SkyID::duckOn, G::Ducker }, { SkyID::duckRatio, G::Ducker }, { SkyID::duckTrim, G::Ducker },
         { SkyID::duckAttack, G::Ducker }, { SkyID::duckMode, G::Ducker }, { SkyID::vlfLevel, G::Levels },
+        { SkyID::motionSpin, G::Modulation }, { SkyID::motionWander, G::Modulation }, { SkyID::motionDepth, G::Modulation },
     };
     if (const auto it = own.find (id); it != own.end()) return it->second;
     if (id.startsWith ("meq")) return G::EQ;

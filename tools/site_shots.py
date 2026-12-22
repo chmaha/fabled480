@@ -11,7 +11,7 @@ dev = root / "build/Fabled480Dev_artefacts/Release/Fabled480Dev"
 scale = 1.5
 colours = ["indigo", "gold", "cyan", "orange", "ruby", "jade", "yellow", "grass", "lime", "plum"]
 panel_top = int(412 * scale)
-tabs = {"advanced": "advanced", "ducker": "ducker", "eq": "readme", "surround": "surround-tab"}
+tabs = {"advanced": "advanced", "ducker": "ducker", "motion": "motion", "eq": "readme", "surround": "surround-tab"}
 out = root / "docs/img"
 
 

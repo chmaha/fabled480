@@ -10,7 +10,7 @@ Fabled480 is GPL-3.0-or-later (see LICENSE). It includes or builds on:
 - **Fira Sans**, **Doto** and **Liberation Sans**, SIL Open Font License 1.1 (licence texts beside the fonts): `resources/fonts`. The title lettering is outlines of League Spartan Bold (SIL OFL 1.1, `resources/fonts/leaguespartan/OFL.txt`), made by `tools/title.py`.
 - **Radix Colors** 3.0.0, MIT licence (text below): the accent colours in `src/gui/AmbienceGui.cpp`. https://www.radix-ui.com/colors
 - **Vapor480** (`src/vapor`, `resources/vapor/Vapor480.irdata`) is by chmaha, GPL-3.0-or-later. Its programs are rebuilt from measurements of impulse responses of a Lexicon 480L; no audio is stored. Vapor480 is not affiliated with or endorsed by Lexicon, Harman or LiquidSonics. These names belong to their owners.
-- Fabled480 is by chmaha and builds on Sublime7 by chmaha, with pschopen as co-author. Weave, the interface, the processing after the convolution (VLF layer, tone, gate, width, Master Equaliser) and surround are by chmaha.
+- Fabled480 is by chmaha and builds on Sublime7, which is by chmaha with pschopen as co-author. Weave, the interface, the processing after the convolution (VLF layer, Motion, tone, gate, width, Master Equaliser) and surround are by chmaha.
 
 ## Radix Colors licence
 

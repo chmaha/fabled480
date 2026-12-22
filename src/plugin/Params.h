@@ -18,6 +18,9 @@ namespace SkyID
     inline constexpr const char* duckAttack   = "duckAttack";
     inline constexpr const char* duckMode     = "duckMode";
     inline constexpr const char* vlfLevel     = "vlfLevel";
+    inline constexpr const char* motionSpin   = "motionSpin";
+    inline constexpr const char* motionWander = "motionWander";
+    inline constexpr const char* motionDepth  = "motionDepth";
     inline constexpr const char* eqOn         = "meqOn";
     inline constexpr const char* eqLoCutOn    = "meqLoCutOn";
     inline constexpr const char* eqLoCutFreq  = "meqLoCutFreq";

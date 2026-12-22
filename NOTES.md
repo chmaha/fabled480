@@ -24,13 +24,19 @@ Presets are generated at the host rate up to 48 kHz; above that at 48 kHz, then 
 - No captures, no factory table, no welcome screen. A small panel asks for the data file when it is missing or damaged.
 - Ten section colours (`kAccents` in `AmbienceGui.cpp`, Radix Colors 3.0.0 step 11, dark and light).
 
+## Motion
+
+`src/fabled/Motion.*` runs on the late stream only, before the ducker, so Depth above 0 splits the late reverb off as the Late ducker does. Four allpass filters in series per channel (Schroeder 1962), with their delays moved along random curves (Dattorro, "Effect Design", JAES 1997) taken from Concert7's `RandomLfo`. Spin is the rate of the curves, Wander their range in ms, Depth the allpass coefficient from 0.88 (almost still) to 0.45. The allpass form is the energy-preserving one, and the delays are read with a 16-tap windowed sinc, so tone, level and decay stay as they are. Each speaker pair has its own curves; a mono pair moves together. Presets start at 0.5 Hz, 1 ms and 25 %, so the late reverb is normally split off. `fabled960-dev motion` checks it; the checks that compare with a designed response run with it off (`motionForChecks`).
+
+The code is the same as in Numinous960. Here the three parameters come last in the list and carry version hint 2, so the older ones keep their places in hosts, and `applyStateTree` gives a state without `motionDepth` a Depth of 0.
+
 ## Data file lookup
 
 `Shared::findVapor`: `FABLED480_VAPOR` / `FABLED480_PACK` (a file, or `off`), the saved path, the data folders (beside the plugin, `~/.local/share/Fabled480` and so on), Downloads. `FABLED480_PACK_TARGET` moves the file the pack is written to. The pack is only used with the data file it was made from, at every rate: it holds the same 48 kHz takes that would be generated.
 
 ## Checks
 
-Build `Fabled480Dev`, then run `fabled480-dev` with: `plugin`, `gui`, `surround`, `sursweep --quick`, `weave`, `eq`, `live`, `blocks`, `vst3 --path`, `start --data file` (needs `FABLED480_VAPOR=off`), and `vapor` with `names`, `levels`, `patterns`, `tail`, `play`, `offline`, `damaged`, `pack`, `build`, `renew` or `gui`. Set `HOME` to a scratch folder so your own settings stay as they are.
+Build `Fabled480Dev`, then run `fabled480-dev` with: `plugin`, `gui`, `surround`, `sursweep --quick`, `weave`, `eq`, `motion`, `live`, `blocks`, `vst3 --path`, `start --data file` (needs `FABLED480_VAPOR=off`), and `vapor` with `names`, `levels`, `patterns`, `tail`, `play`, `offline`, `damaged`, `pack`, `build`, `renew` or `gui`. Set `HOME` to a scratch folder so your own settings stay as they are.
 
 ## Installers
 

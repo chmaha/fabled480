@@ -49,7 +49,8 @@
     <li class="sub"><a href="#a-left">6.1 Reflections, Delay and Roll-off</a></li>
     <li class="sub"><a href="#a-decay">6.2 Decay Multipliers</a></li>
     <li class="sub"><a href="#a-duck">6.3 Ducker</a></li>
-    <li class="sub"><a href="#a-options">6.4 Options menu</a></li>
+    <li class="sub"><a href="#a-motion">6.4 Motion</a></li>
+    <li class="sub"><a href="#a-options">6.5 Options menu</a></li>
     <li><a href="#eq">7 Master Equaliser</a></li>
     <li><a href="#surround">8 Surround</a></li>
     <li class="sub"><a href="#layouts">8.1 Layouts and speaker rows</a></li>
@@ -64,16 +65,17 @@
 <h1 id="intro"><span class="num">1</span> Introduction</h1>
 <p class="lede">Fabled480 is a free, open source true stereo and surround convolution reverb with Weave. It plays 94 presets modelled on the Lexicon 480L, never exactly the same way twice with Weave, and lets you reshape them instead of only playing them back.</p>
 <p>The presets are <b>Vapor480</b>, rebuilt from measurements of impulse responses of a Lexicon 480L: the time, level, polarity and tone of each echo, with shaped noise underneath. No audio is stored. Fabled480 generates each preset from one 9 MB data file when you choose it, at your sample rate up to 48 kHz and converted above that. More about Vapor: <a href="https://chmaha.github.io/vapor/">chmaha.github.io/vapor</a>.</p>
-<p>The 94 presets are in ten sections, each with eight takes of a true stereo response (left into left and right, right into left and right). A preset you have just loaded plays unchanged, and Weave moves between its takes (see below). From there you can:</p>
+<p>The 94 presets are in ten sections, each with eight takes of a true stereo response (left into left and right, right into left and right). A preset you have just loaded plays its own response with gentle Motion in the tail (section 6.4), and Weave moves between its takes (see below). From there you can:</p>
 <ul>
   <li>rebuild the response to any decay time from 0.02 to 30 seconds, with separate low and high multipliers;</li>
   <li>balance the early reflections against the tail, choose another reflection pattern, and filter each part;</li>
   <li>set the level of the reverb's very low end, and add delayed copies feeding the late reverb;</li>
   <li>duck the tail or the whole reverb from the input or a sidechain;</li>
+  <li>set how much the tail moves;</li>
   <li>finish with a five-band Master Equaliser on the reverb;</li>
   <li>run it on a surround bus up to 9.1.6, where every speaker pair gets its own decorrelated reverb.</li>
 </ul>
-<p>Convolution runs in real time with zero latency, using about 1 to 2&nbsp;% of one modern CPU core per instance in stereo. When a change needs a new response (a new decay time, a multiplier or an early pattern), it is built in the background and crossfaded in, so the audio never stops.</p>
+<p>Convolution runs in real time with zero latency, using about 2 to 3&nbsp;% of one modern CPU core per instance in stereo. When a change needs a new response (a new decay time, a multiplier or an early pattern), it is built in the background and crossfaded in, so the audio never stops.</p>
 <h2>Weave</h2>
 <p>Plain convolution freezes one moment of a reverb: every note meets exactly the same response. Every preset here has eight takes, and they differ slightly.</p>
 <p>Weave moves between the preset's eight takes, early reflections and tail together: once a second it crossfades to one of them, picked at random. Held notes gain a faint shimmer; the level and tone stay the same. Weave is always on and needs no setting; the options menu offers a second style (6.4). Low CPU, in the same menu, turns it off and plays a single take. A change is heard from the first take at once; the other seven follow a moment later. A preset you choose takes about a second to start, and a few more until Weave joins in; long presets and slower computers take longer, Reverb Tail (27 s) about seven seconds. The IR pack (2.2) makes this much faster. An offline bounce waits for all eight.</p>
@@ -84,7 +86,7 @@
   <tr><td>Windows</td><td>VST3, CLAP</td><td>64-bit Windows 10 and 11</td></tr>
   <tr><td>macOS</td><td>VST3, CLAP, AU</td><td>Universal: Apple silicon and Intel, macOS 10.15 or later</td></tr>
 </table>
-<div class="aside">Fabled480 is by chmaha, with pschopen as co-author, and builds on Sublime7. The convolution engine, decay rebuilding, roll-offs and delay are based on Concert7 by pschopen. Weave, Vapor, the interface, the processing after the convolution (ducker and Master Equaliser) and surround are by chmaha. Chapter 11 lists every component and its licence.</div>
+<div class="aside">Fabled480 is by chmaha and builds on Sublime7. The convolution engine, decay rebuilding, roll-offs and delay are based on Concert7 by pschopen. Weave, Vapor, the interface, the processing after the convolution (ducker, Motion and Master Equaliser) and surround are by chmaha. Chapter 11 lists every component and its licence.</div>
 
 <h1 id="install"><span class="num">2</span> Installation</h1>
 <p>Download the installer for your system from the releases page, <a href="https://github.com/chmaha/fabled480/releases">github.com/chmaha/fabled480/releases</a>, and install it. Fabled480 plays straight away: the installer puts the Vapor480 data file in place.</p>
@@ -188,7 +190,7 @@
 <h2>Automating presets</h2>
 <p>A host can change the preset through two parameters: <b>Program Bank</b> (the section) and <b>Program Number</b> (the preset's number in it). Automation changes the preset only; the other controls stay where they are or follow their own automation. Both parameters follow along when you choose a preset in the window.</p>
 <h2 id="m7">4.1 Starting values</h2>
-<p>Choosing a preset sets Decay Time to the preset's own reverb time and every other control to the value where the preset plays unchanged: Early / Late at 20/20, Very Low Freq at 0 dB, Pattern at Preset, the decay multipliers at 1&times;, the roll-offs and the delay off, pre-delay at 0. Every control acts from there, and a <b>double-click</b> returns to it. Groups you keep on program change stay as they are.</p>
+<p>Choosing a preset sets Decay Time to the preset's own reverb time and Motion to its gentle default, and every other control to the value where the preset plays unchanged: Early / Late at 20/20, Very Low Freq at 0 dB, Pattern at Preset, the decay multipliers at 1&times;, the roll-offs and the delay off, pre-delay at 0. Every control acts from there, and a <b>double-click</b> returns to it. Groups you keep on program change stay as they are.</p>
 <ul>
   <li><b>Level:</b> each preset has its own level, as on the original, so some are louder than others.</li>
   <li><b>Pattern</b> 0 to 31 plays the early reflections of another preset, sorted from the shortest early part to the longest, at the level of this preset's own.</li>
@@ -199,10 +201,10 @@
 <p>Decay Time shows the preset's reverb time. A preset loads at that value, and a double-click on the knob returns there.</p>
 <p>Turn it and the response is rebuilt, not time-stretched: its energy is reshaped band by band so it dies away at the new rate, with the same early reflections. Each band follows the new decay at its own rate, so the preset keeps its character.</p>
 <p>The decay multipliers (6.2) lengthen or shorten the low and high bands against Decay Time.</p>
-<div class="aside">A rebuild takes a fraction of a second and happens in the background; the old response keeps playing until the new one crossfades in. While Decay Time and the multipliers are at their starting values, the preset plays its original response.</div>
+<div class="aside">A rebuild takes a fraction of a second and happens in the background; the old response keeps playing until the new one crossfades in. While Decay Time and the multipliers are at their starting values, the preset plays its original response, with Motion on top unless Depth is Off.</div>
 
 <h1 id="advanced"><span class="num">6</span> Advanced Controls</h1>
-<p>Click <b>Advanced Controls</b> (or the arrow in the middle of the bottom bar) to open the panel. Everything is on one page. The section on the right switches between <b>Decay Multipliers</b>, <b>Ducker</b> and, on a surround track, <b>Surround</b> (chapter 8): click its name.</p>
+<p>Click <b>Advanced Controls</b> (or the arrow in the middle of the bottom bar) to open the panel. Everything is on one page. The section on the right switches between <b>Decay Multipliers</b>, <b>Ducker</b>, <b>Motion</b> and, on a surround track, <b>Surround</b> (chapter 8): click its name.</p>
 <figure class="panel"><img src="../img/indigo/panel-advanced.webp" alt="Advanced Controls"></figure>
 
 <h2 id="a-left">6.1 Reflections, Delay and Roll-off</h2>
@@ -238,7 +240,18 @@
 </table>
 <p>The menu under <b>GR</b> chooses what is ducked: <b>Late</b> (the default) ducks the tail and leaves the early reflections, which keep the source in its room; <b>Wet</b> ducks the whole reverb. <b>Triggered By</b> picks the main input or the sidechain input, and <b>Attack</b> is 0 (instant), 1, 5, 10, 25, 50, 100 or 250 ms.</p>
 
-<h2 id="a-options">6.4 Options menu</h2>
+<h2 id="a-motion">6.4 Motion</h2>
+<figure class="panel"><img src="../img/indigo/panel-motion.webp" alt="Motion"></figure>
+<p>Motion adds slow random movement to the reverb tail, like the randomised tanks of classic hardware reverbs. The early reflections stay still. It works on top of Weave: Weave changes the fine structure of the reverb, Motion moves its timing. Every preset starts with a gentle setting: Spin 0.5 Hz, Wander 1 ms, Depth 25 %.</p>
+<table class="keep r">
+  <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Spin</td><td>0.05 to 8 Hz</td><td>How fast the tail moves.</td></tr>
+  <tr><td>Wander</td><td>0 to 5 ms</td><td>The time range of the movement.</td></tr>
+  <tr><td>Depth</td><td>Off to 100 %</td><td>How strongly the movement is applied. At Off the tail stands still, as it was measured.</td></tr>
+</table>
+<p>Turn Depth up for more movement, or to Off for the plain preset, for example on gates and very tight rooms. High Spin and Wander together make the pitch waver, which is easiest to hear on piano and guitar.</p>
+
+<h2 id="a-options">6.5 Options menu</h2>
 <p>Click the gear at the top right. The choices under <b>All Instances</b> are shared by every Fabled480; the ones under <b>This Instance</b> are not. Entries with an arrow open a submenu.</p>
 <table class="r">
   <tr><th>Option</th><th>Applies to</th><th>What it does</th></tr>
@@ -304,6 +317,7 @@
 <p>A project saves every setting of Fabled480 by itself. To use settings in another project, or to share them, save them as a preset file: the button with the arrow pointing <b>up</b>, to the right of the preset display, saves, and the one with the arrow pointing <b>down</b> loads.</p>
 <p>A preset file (<code>.fabled480</code>) holds the preset and every control, surround settings included. The Weave style, Large Blocks, Low CPU, Half Rate and Keep On Program Change are not part of it. Loading a preset file sets every control, whatever Lock and Keep On Program Change say. The files go to <code>Fabled480 Presets</code> in your Documents folder unless you choose another place.</p>
 <p>If the preset in a file or a session is not in your data file, Fabled480 says so and plays Large Hall with the saved settings.</p>
+<p>Sessions and preset files saved before Motion was added load with Depth at Off, so they sound as they did.</p>
 
 <h1 id="tips"><span class="num">10</span> Tips and shortcuts</h1>
 <h2>Mouse</h2>
@@ -334,7 +348,7 @@
   <li><b>stb_truetype</b> by Sean Barrett, public domain or MIT.</li>
   <li>Fonts <b>Fira Sans</b>, <b>Doto</b>, <b>Liberation Sans</b> and <b>League Spartan</b> (the title lettering), SIL Open Font License 1.1.</li>
   <li>Colours from <b>Radix Colors</b>, MIT licence.</li>
-  <li>The interface, the processing after the convolution (ducker, Master Equaliser) and surround are by chmaha. Claude generated some of this code.</li>
+  <li>The interface, the processing after the convolution (ducker, Motion, Master Equaliser) and surround are by chmaha. Claude generated some of this code.</li>
 </ul>
 <p class="muted">VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Unit and macOS are trademarks of Apple Inc. Lexicon and 480L are trademarks of their owners. All other names belong to their owners and are used only to describe compatibility and sources. Every installer carries the full licence texts.</p>
 </body>
