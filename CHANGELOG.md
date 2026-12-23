@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The header now reads "Vapor | Weave technology": Vapor generates the programs, Weave moves between their takes. The sound is the same as in 1.1.0.
+
 ## 1.1.0
 
 - **Motion**: Spin, Wander and Depth, from Numinous960, add slow random movement to the reverb tail. Every preset starts at 0.5 Hz, 1 ms and 25 %; Depth at 0 turns it off.
